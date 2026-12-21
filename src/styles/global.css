@@ -4,8 +4,8 @@
   --muted: #555555;
   --rule: #e5e5e5;
   --accent: #b31b1b;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
-  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   --measure: 38rem;
   --wide: 46rem;
 }
@@ -28,9 +28,10 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--serif);
+  font-family: var(--sans);
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
 }
 
 .accent-bar {
@@ -61,15 +62,34 @@ a:hover {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.75rem;
+  gap: 2.5rem;
   padding: 2rem 1.5rem;
   text-align: center;
 }
 
-.hero-line {
+.hero-id {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.hero-name {
   margin: 0;
-  font-size: 1.35rem;
-  letter-spacing: 0.01em;
+  font-family: var(--sans);
+  font-size: clamp(3.2rem, 10vw, 6.5rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.hero-role {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--muted);
 }
 
 .play-btn {
@@ -232,6 +252,14 @@ a:hover {
 
 .note-item a {
   text-decoration: none;
+}
+
+.track-title,
+.note-item h3,
+.note-page h1,
+.prose h2,
+.prose h3 {
+  letter-spacing: -0.015em;
 }
 
 .note-item h3 {
@@ -411,9 +439,6 @@ a:hover {
     font-size: 17px;
   }
 
-  .hero-line {
-    font-size: 1.2rem;
-  }
 
   .section {
     padding-top: 3.25rem;
