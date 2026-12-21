@@ -6,7 +6,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'Sounds derived, not sampled.' } = Astro.props;
+const { title, description = 'yyytriumph — junior applied sonic scientist, artist, engineer' } = Astro.props;
 ---
 
 <!doctype html>
@@ -19,14 +19,14 @@ const { title, description = 'Sounds derived, not sampled.' } = Astro.props;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=IBM+Plex+Mono:wght@400&display=swap"
     />
     <meta name="description" content={description} />
-    <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
   <body>
-    <div class="accent-bar" aria-hidden="true"></div>
-    <slot />
+    <main>
+      <slot />
+    </main>
   </body>
 </html>

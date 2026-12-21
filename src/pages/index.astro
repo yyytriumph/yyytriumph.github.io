@@ -1,29 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
-import Footer from '../components/Footer.astro';
 ---
 
 <Base title="yyytriumph">
-  <section class="hero">
-    <div class="hero-id">
-      <h1 class="hero-name">yyytriumph</h1>
-      <p class="hero-role">junior applied sonic scientist, artist, engineer</p>
-    </div>
-  </section>
+  <h1>yyytriumph</h1>
+  <p class="role">junior applied sonic scientist, artist, engineer</p>
 
-  <section class="section wrap" id="catalog">
+  <section id="catalog">
     <h2>Catalog</h2>
-    <hr class="rule" />
   </section>
 
-  <section class="section wrap" id="repos">
+  <section id="repos">
     <h2>GitHub</h2>
-    <hr class="rule" />
   </section>
 
-  <section class="bio wrap-wide" id="bio">
-    <p>I build sounds from first principles.</p>
-  </section>
+  <p class="bio">I build sounds from first principles.</p>
 
-  <Footer />
+  <footer>
+    <a href="https://github.com/yyytriumph" rel="noopener noreferrer">github.com/yyytriumph</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://instagram.com/yyytriumph" rel="noopener noreferrer">instagram.com/yyytriumph</a>
+  </footer>
 </Base>
