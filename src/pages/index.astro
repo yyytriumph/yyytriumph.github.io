@@ -1,19 +1,7 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Footer from '../components/Footer.astro';
 import repos from '../data/repos.json';
-import { isoDate, isSoundCloudUrl, soundCloudEmbedSrc } from '../lib/format';
-
-const tracks = (await getCollection('tracks')).sort(
-  (a, b) => a.data.order - b.data.order,
-);
-const notes = (await getCollection('notes')).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
-const latest = [...tracks].sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-)[0];
 ---
 
 <Base title="yyytriumph">
@@ -22,100 +10,11 @@ const latest = [...tracks].sort(
       <h1 class="hero-name">yyytriumph</h1>
       <p class="hero-role">junior applied sonic scientist, artist, engineer</p>
     </div>
-    {
-      latest && (
-        <button
-          class="play-btn"
-          type="button"
-          data-play
-          data-model={latest.data.synthesis}
-          data-freq={latest.data.freq ?? 196}
-          aria-pressed="false"
-        >
-          Play
-        </button>
-      )
-    }
   </section>
 
   <section class="section wrap" id="catalog">
     <h2>Catalog</h2>
     <hr class="rule" />
-    {
-      tracks.map((track) => {
-        const embeddable = isSoundCloudUrl(track.data.soundcloudUrl);
-        return (
-          <details class="track">
-            <summary>
-              <div class="track-row">
-                <p class="track-title">{track.data.title}</p>
-                <span class="track-duration">{track.data.duration}</span>
-                <p class="track-model">{track.data.model}</p>
-                <time class="track-date" datetime={isoDate(track.data.date)}>
-                  {isoDate(track.data.date)}
-                </time>
-              </div>
-            </summary>
-            <div class="slot">
-              {embeddable ? (
-                <iframe
-                  class="embed"
-                  title={`SoundCloud player for ${track.data.title}`}
-                  data-embed-src={soundCloudEmbedSrc(track.data.soundcloudUrl)}
-                  allow="autoplay"
-                  loading="lazy"
-                />
-              ) : (
-                <>
-                  <div class="preview">
-                    <button
-                      class="play-btn"
-                      type="button"
-                      data-play
-                      data-preview-play
-                      data-model={track.data.synthesis}
-                      data-freq={track.data.freq ?? 196}
-                      aria-pressed="false"
-                    >
-                      Play
-                    </button>
-                    <p class="preview-label">
-                      {track.data.synthesis} · {track.data.freq ?? 196} Hz ·
-                      physical-model preview
-                    </p>
-                  </div>
-                  <p class="paste-note">
-                    No SoundCloud URL is set for this track. Paste the track URL
-                    into <code>soundcloudUrl</code> in{' '}
-                    <code>src/content/tracks/{track.id}.md</code>.
-                  </p>
-                </>
-              )}
-            </div>
-          </details>
-        );
-      })
-    }
-  </section>
-
-  <section class="section wrap" id="notes">
-    <h2>Lab Notes</h2>
-    <hr class="rule" />
-    <ul class="note-list">
-      {
-        notes.map((note) => (
-          <li class="note-item">
-            <a href={`/notes/${note.id}/`}>
-              <time class="note-date" datetime={isoDate(note.data.date)}>
-                {isoDate(note.data.date)}
-              </time>
-              <h3>{note.data.title}</h3>
-              <p class="note-excerpt">{note.data.excerpt}</p>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
   </section>
 
   <section class="section wrap" id="repos">
@@ -139,6 +38,4 @@ const latest = [...tracks].sort(
   </section>
 
   <Footer />
-
-  <script src="../scripts/hub.js"></script>
 </Base>
