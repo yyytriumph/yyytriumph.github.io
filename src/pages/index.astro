@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Footer from '../components/Footer.astro';
-import repos from '../data/repos.json';
 ---
 
 <Base title="yyytriumph">
@@ -20,17 +19,6 @@ import repos from '../data/repos.json';
   <section class="section wrap" id="repos">
     <h2>GitHub</h2>
     <hr class="rule" />
-    <div class="repos">
-      {
-        repos.map((repo) => (
-          <a class="repo" href={repo.url} rel="noopener noreferrer">
-            <p class="repo-name">{repo.name}</p>
-            <p class="repo-desc">{repo.description}</p>
-            <span class="repo-lang">{repo.language}</span>
-          </a>
-        ))
-      }
-    </div>
   </section>
 
   <section class="bio wrap-wide" id="bio">
