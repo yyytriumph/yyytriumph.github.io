@@ -2,7 +2,6 @@
   --bg: #ffffff;
   --fg: #111111;
   --muted: #555555;
-  --rule: #e5e5e5;
 }
 
 * {
@@ -44,40 +43,6 @@ h1 {
   color: var(--muted);
 }
 
-h2 {
-  margin: 0 0 0.75rem;
-  padding-bottom: 0.3rem;
-  border-bottom: 1px solid var(--rule);
-  font-size: 1.25rem;
-  font-weight: 400;
-}
-
-section {
-  margin-top: 2.5rem;
-  min-height: 3rem;
-}
-
 .bio {
-  margin: 2.5rem 0 0;
-}
-
-footer {
-  margin-top: 2.5rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
-
-a:hover {
-  color: var(--fg);
-}
-
-:focus-visible {
-  outline: 1px solid var(--fg);
-  outline-offset: 2px;
+  margin: 2rem 0 0;
 }
